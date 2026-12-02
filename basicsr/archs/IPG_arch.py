@@ -377,9 +377,47 @@ class IPG_Grapher(nn.Module):
             x_sampled, 'b n (div h c) -> div b h n c',
             div=2, h=self.num_heads, c=c // self.num_heads)
 
+
         corr = self.get_correlation(
-            x1, x2, graph, valid_mask=valid_mask, use_sp=use_sp)
+            x1, x2, graph, valid_mask=valid_mask, use_sp=use_sp
+        )
+
+        # Capture only the first inference image per GS module
+        if (
+            use_sp
+            and graph is not None
+            and not getattr(self, "_sp_capture_done", False)
+        ):
+
+            import os
+
+            capture_dir = "/kaggle/working/graph_captures"
+            os.makedirs(capture_dir, exist_ok=True)
+
+            capture_path = os.path.join(
+                capture_dir,
+                f"attention_{id(self)}.pt"
+            )
+
+            torch.save(
+                {
+                    "attention": corr.detach().cpu(),
+                    "graph": graph.detach().cpu(),
+                    "inverse_map": inverse_map.detach().cpu(),
+                    "valid_mask": valid_mask.detach().cpu(),
+                    "sp_map": sp_map.detach().cpu(),
+                },
+                capture_path
+            )
+
+            self._sp_capture_done = True
+
+            print(
+                f"[Graph Capture] Saved: {capture_path}"
+            )
+
         x = (corr @ feat).transpose(1, 2).reshape(b_, n, c)
+
         x = self.proj(x)
 
         if use_sp:
