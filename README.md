@@ -15,7 +15,7 @@ Superpixel segmentation is a technique used in image processing that divides an 
  all metrics are reported based on BSDS500, K=600
 
 | Model | Year | Category | Structure | BR ↑ | UE ↓  | ASA ↑ | EV ↑ | Cost |
-|---|---|---|---|---|---|---|---|---|---|---:|
+|---|---|---|---|---|---|---|---|---:|
 | SLIC | 2012 | Clustering | K-means + local color-spatial distance search | 89.903 | 3.967 | 95.890 | Low |
 | SNIC | 2017 | Clustering | Pixel grouping + direct polygon generation (non iterative) | 89.772 | 3.820 | 96.122 | 86.005 | Low | 
 | LSC | 2015 | Clusetering | Weighted k-means + normalized feature clustering | 89.745 | 4.400 | 95.640 | 85.823 | Low |
