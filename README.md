@@ -22,7 +22,7 @@ Superpixel segmentation is a technique used in image processing that divides an 
 | DBSCAN | 2016 | Clustering | DBSCAN pixel grouping + small-cluster merging | 89.889 | 4.145 | 95.694 | 85.225 | Low | 
 | SEEDS | 2013 | Boundary | Initial grouping + iterative boundary optimization | 97.018 | 5.337 | 94.673 | 87.375 | Low
 | ERS | 2011 | Graph | Greedy graph merging + size balancing | 94.887 | 4.025 | 95.699 | 82.335 | Medium | 
-| DRW | 2020 | Seed initialization + random-walk pixel assignment | 94.577 | 4.209 | 95.644 | 85.110 | 0.813 | Medium–High
+| DRW | 2020 | Seed initialization + random-walk pixel assignment | 94.577 | 4.209 | 95.644 | 85.110 | 0.813 | Medium–High |
 
 
 #### Top 3 under the speed and computational cost constraint
