@@ -38,7 +38,7 @@ Superpixel segmentation is a technique used in image processing that divides an 
  all metrics are reported based on BSDS500, K=600
 
 | Model | Year | Category | Structure | BR ↑ | UE ↓ | ASA ↑ | EV ↑ | Computational Cost |
-|---|---:|---|---|---|---:|---:|---:|---:|---:|
+|---|---:|---|---|---|---:|---:|---:|---:|
 | SEAL | 2018 | CNN + classical clustering | CNN learns pixel affinities, then a non-differentiable clustering step | N/R | 0.063 | 0.977 | N/R | High |
 | SSN | 2018 | CNN + differentiable clustering | U-Net-style CNN features, then iterative soft k-means | N/R | 0.072 | 0.967 | N/R | Medium | 
 | SCN | 2020 | CNN, direct association | U-Net-style FCN predicts the 9-neighbor grid association in one pass | N/R | 0.07 | 0.964 | N/R | Low |
