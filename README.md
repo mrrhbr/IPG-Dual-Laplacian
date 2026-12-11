@@ -1,3 +1,67 @@
+
+
+### 1. Core Problem
+
+In the current architecture, a Superpixel Map extracted from the input image is used to construct global graph nodes across different MGBs. However, in intermediate and deeper network layers, Feature Maps no longer directly represent low-level visual properties such as color and texture. Instead, they encode increasingly abstract features learned by the network.
+
+This raises a fundamental question:
+
+Is it still conceptually and architecturally justified to use the initial image-based superpixel partition throughout all network stages?
+
+### 2. Potential Assumptions and Research Directions
+
+**Option 1: Fixed Superpixel Partition**
+
+- Extract the Superpixel Map once from the input image.
+- Reuse the same spatial partition across all MGBs.
+- Recalculate node features from the Feature Map at each stage.
+- Reconstruct graph connections based on the updated node features.
+
+**Open question:** Does the initial spatial structure of the image remain suitable for grouping feature representations in deeper network layers?
+
+**Option 2: Dynamic Feature-based Partitioning**
+
+- Apply a segmentation algorithm to the input Feature Map of each MGB.
+- Generate new regions according to the features extracted at that stage.
+- Use these regions to aggregate information and construct global graph nodes.
+
+This approach requires a segmentation algorithm to be integrated into the network and executed whenever a new global graph is constructed. The algorithm could be either non-neural or learning-based.
+
+**Open question:** Can the benefits of adaptive region formation justify the additional computational cost of performing segmentation at every MGB?
+
+**Option 3: Moving Towards Feature / Region Segmentation**
+
+Instead of restricting the problem to conventional Superpixel Segmentation, we could reformulate it as region formation based on learned features and spatial information.
+
+In this approach:
+
+- Each spatial position in the Feature Map is represented by a feature descriptor.
+- Feature similarity and spatial proximity are considered when forming regions.
+- The resulting regions are treated as nodes of the global graph.
+
+Potential methods include:
+
+- Clustering-based Region Formation
+- K-means and related methods
+- Graph-based Clustering
+- Spectral Clustering
+
+### 3. Research Questions for Discussion
+
+1. Is the term *Superpixel Segmentation* still conceptually appropriate when applied to intermediate and deep Feature Maps, particularly in a dynamic setting?
+
+2. Is reusing the initial Superpixel Map throughout the network sufficiently justified, or should the spatial partition be updated according to the evolving feature representations?
+
+3. Would it be more appropriate to move beyond conventional Superpixel Segmentation towards *Feature-based Region Formation*, where regions are formed according to feature similarity and spatial proximity?
+
+4. Could spectral methods, particularly *Spectral Clustering*, offer meaningful advantages for region formation and global graph construction compared with simpler clustering approaches?
+
+5. Considering the primary objective of this project—reducing the computational cost of global graph construction—which direction offers a more reasonable trade-off between reconstruction quality and computational efficiency?
+
+### 4. Overall Research Objective
+
+To investigate an efficient approach for transforming pixel-level Feature Maps into a limited number of graph nodes, while preserving relevant information for image reconstruction and reducing the computational cost of global graph construction.
+
 ## Supeer pixel Segmentation
 Superpixel segmentation is a technique used in image processing that divides an image into regions based on certain features, often resulting in more meaningful and computationally efficient image analysis compared to traditional pixel-based methods.
 
